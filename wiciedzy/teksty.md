@@ -261,8 +261,11 @@ EN: I dig through data, processes and systems to find whatever costs money, slow
 PL: data engineer
 EN: data engineer
 
-PL: Głównie grzebię w danych, procesach i systemach, co by znaleźć to, co kosztuje, spowalnia albo się psuje, ale dowożę też inne tematy. Sprawdź obszary poniżej, a jak masz problem, potrzebę lub sztos pomysł: skrobnij
+PL: Głównie grzebię w danych, procesach i systemach, co by znaleźć to, co kosztuje, spowalnia albo się psuje, ale wożę też inne tematy (bo i doświadczenia się trochę nazbierało). Sprawdź obszary poniżej, a jak masz problem, potrzebę lub sztos pomysł: skrobnij
 EN: I dig through data, processes and systems to find whatever costs money, slows things down or breaks, but I also deliver other stuff. Check the areas below, and if you've got a problem, a need or a killer idea: drop me a line
+
+PL: PS a jak chcesz tatuaż, rysunek albo coś pomalować, to tutaj: IG (https://www.instagram.com/bazgrollin/)
+EN: PS if you want a tattoo, drawing or something painted, check here: https://www.instagram.com/bazgrollin/
 
 PL: Co tam?
 EN: What's there?
