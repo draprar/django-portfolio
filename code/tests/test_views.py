@@ -37,8 +37,8 @@ def test_code_page_renders_intro_and_project(client):
     assert 'data-en="kodzillin\'"' in content
     assert 'data-pl="kodzillin\'"' in content
     assert 'class="code-role"' not in content
-    assert "Głównie grzebię w danych, procesach i systemach, co by znaleźć to, co kosztuje, spowalnia albo się psuje, ale wożę też inne tematy (bo i doświadczenia się trochę nazbierało). Sprawdź obszary poniżej, a jak masz problem, potrzebę lub sztos pomysł" in content
-    assert "PS a jak chcesz tatuaż, rysunek albo coś pomalować, to tutaj:" in content
+    assert "Głównie grzebię w danych, procesach i systemach, co by znaleźć to, co kosztuje, spowalnia albo się psuje, ale wożę też inne tematy. Sprawdź obszary poniżej, a jak masz problem, potrzebę lub sztos pomysł" in content
+    assert "PS na tatuaż, po rysunek albo coś pomalować to zapraszam tutaj:" in content
     assert 'href="https://www.instagram.com/bazgrollin/"' in content
     assert ">IG</a>" in content
     assert "I dig through data, processes and systems to find whatever costs money, slows things down or breaks, but I also deliver other stuff. Check the areas below, and if you've got a problem, a need or a killer idea:" in content
