@@ -625,22 +625,45 @@ main.container {
 }
 
 .view-switch-link:hover,
-.view-switch-link.is-active {
+.view-switch-link.is-active,
+.gallery-container.is-grid .view-switch-link[data-view="grid"],
+.gallery-container.is-carousel .view-switch-link[data-view="carousel"] {
   color: #fff;
   border-color: var(--gold);
   background: rgba(196, 146, 42, 0.18);
 }
 
+.gallery-grid-view,
+.gallery-carousel-view {
+  display: none;
+}
+
+.gallery-container.is-grid .gallery-grid-view,
+.gallery-container.is-carousel .gallery-carousel-view {
+  display: block;
+}
+
 @media (min-width: 641px) {
-  .gallery-container.is-grid .gallery-carousel-view {
-    display: none;
+  .gallery-container.is-default .gallery-grid-view {
+    display: block;
+  }
+
+  .gallery-container.is-default .view-switch-link[data-view="grid"] {
+    color: #fff;
+    border-color: var(--gold);
+    background: rgba(196, 146, 42, 0.18);
   }
 }
 
 @media (max-width: 640px) {
-  .view-switch,
-  .gallery-grid-view {
-    display: none;
+  .gallery-container.is-default .gallery-carousel-view {
+    display: block;
+  }
+
+  .gallery-container.is-default .view-switch-link[data-view="carousel"] {
+    color: #fff;
+    border-color: var(--gold);
+    background: rgba(196, 146, 42, 0.18);
   }
 }
 
