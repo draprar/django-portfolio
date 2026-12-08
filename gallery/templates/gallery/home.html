@@ -13,18 +13,19 @@
 </section>
 
 <!-- Gallery / Instagram -->
-<section class="gallery-container fade-in{% if view_mode == 'grid' %} is-grid{% endif %}">
+<section class="gallery-container fade-in{% if view_mode_is_default %} is-default{% elif view_mode == 'grid' %} is-grid{% else %} is-carousel{% endif %}">
 
     <div class="view-switch" role="group" aria-label="widok">
         <a href="{{ carousel_url }}"
-           class="view-switch-link{% if view_mode != 'grid' %} is-active{% endif %}"
-           {% if view_mode != 'grid' %}aria-current="page"{% endif %}>karuzela</a>
+           data-view="carousel"
+           class="view-switch-link{% if not view_mode_is_default and view_mode == 'carousel' %} is-active{% endif %}"
+           {% if not view_mode_is_default and view_mode == 'carousel' %}aria-current="page"{% endif %}>karuzela</a>
         <a href="{{ grid_url }}"
-           class="view-switch-link{% if view_mode == 'grid' %} is-active{% endif %}"
-           {% if view_mode == 'grid' %}aria-current="page"{% endif %}>siatka</a>
+           data-view="grid"
+           class="view-switch-link{% if not view_mode_is_default and view_mode == 'grid' %} is-active{% endif %}"
+           {% if not view_mode_is_default and view_mode == 'grid' %}aria-current="page"{% endif %}>siatka</a>
     </div>
 
-    {% if view_mode == 'grid' %}
     <div class="gallery-grid-view">
     {% for category in categories %}
 
@@ -80,7 +81,6 @@
 
     {% endfor %}
     </div>
-    {% endif %}
     <div class="gallery-carousel-view">
     {% if carousel_groups %}
         {% for group in carousel_groups %}

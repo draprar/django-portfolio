@@ -92,7 +92,7 @@ class Home(generic.TemplateView):
     """
     Gallery homepage. Category filtering happens in the template from
     `selected_category`; images are loaded via Category.images prefetch.
-    Default presentation is a grid on desktop and a 3D carousel on phones.
+    The default presentation is responsive: grid on desktop and carousel on phones.
     An Instagram post is one card, and extra photos stay inside that card.
     """
 
@@ -103,11 +103,13 @@ class Home(generic.TemplateView):
         category = self.request.GET.get("category") or None
         selected = category if category else "All"
         requested_view = self.request.GET.get("view")
-        view_mode = "carousel" if requested_view == "carousel" else "grid"
+        view_mode_is_default = requested_view not in {"grid", "carousel"}
+        view_mode = requested_view if not view_mode_is_default else "grid"
         categories = Category.objects.all().prefetch_related("images").order_by("order", "title")
         instagram_posts = InstagramPost.objects.all().prefetch_related("media").order_by("-created_at")
         context["selected_category"] = selected
         context["view_mode"] = view_mode
+        context["view_mode_is_default"] = view_mode_is_default
         context["categories"] = categories
         context["instagram_posts"] = instagram_posts
         context["carousel_groups"] = _carousel_groups(categories, instagram_posts, selected)

@@ -40,7 +40,9 @@ def test_code_page_renders_intro_and_project(client):
     assert "Głównie grzebię w danych, procesach i systemach, co by znaleźć to, co kosztuje, spowalnia albo się psuje, ale wożę też inne tematy. Sprawdź obszary poniżej, a jak masz problem, potrzebę lub sztos pomysł" in content
     assert "PS na tatuaż, po rysunek albo coś pomalować to zapraszam tutaj:" in content
     assert 'href="https://www.instagram.com/bazgrollin/"' in content
-    assert ">IG</a>" in content
+    assert ">instagram</a>" in content
+    assert 'data-pl=" lub via "' in content
+    assert 'href="/gallery/">bazgrollin’</a>' in content
     assert "I dig through data, processes and systems to find whatever costs money, slows things down or breaks, but I also deliver other stuff. Check the areas below, and if you've got a problem, a need or a killer idea:" in content
     assert 'name="description"' in content
     assert 'data-en="I dig through data, processes and systems to find whatever costs money, slows things down or breaks. I also deliver sites, tools and automation."' in content
@@ -57,13 +59,13 @@ def test_code_page_renders_intro_and_project(client):
         'data-pl="dokumentacja"',
     ]
     assert [content.index(title) for title in offer_titles] == sorted(content.index(title) for title in offer_titles)
-    assert 'data-pl="Procesy, koszty, jakość i wydajność [znasz przyczynę, znajdziesz rozwiązanie]"' in content
+    assert 'data-pl="procesy, koszty, jakość i wydajność [znasz przyczynę, znajdziesz rozwiązanie]"' in content
     assert 'data-en="Processes, costs, quality and efficiency [know the cause, find the fix]"' in content
-    assert 'data-pl="Dashboardy, raporty i wizualizacje [excele + powerpointy = sic!]"' in content
-    assert 'data-pl="Prognozy, modele i wykrywanie anomalii [mniej wróżenia z fusów]"' in content
-    assert 'data-pl="Programy, skrypty i automatyzacje [nudną robotę zrzucisz na komputer]"' in content
-    assert 'data-pl="Strony, aplikacje, SEO i narzędzia online [i sobie wyślesz linkiem]"' in content
-    assert 'data-pl="Standardy, procedury i mapowanie systemów [a nie to, co wie tylko Ania]"' in content
+    assert 'data-pl="dashboardy, raporty i wizualizacje [excele + powerpointy = sic!]"' in content
+    assert 'data-pl="prognozy, modele i wykrywanie anomalii [mniej wróżenia z fusów]"' in content
+    assert 'data-pl="programy, skrypty i automatyzacje [nudną robotę zrzucisz na komputer]"' in content
+    assert 'data-pl="strony, aplikacje, SEO i narzędzia online [i sobie wyślesz linkiem]"' in content
+    assert 'data-pl="standardy, procedury i mapowanie systemów [a nie to, co wie tylko Ania]"' in content
     assert content.count(']</span>.') == 0
     assert content.count('class="offer-description"') == 6
     assert content.count('class="aside"') == 6

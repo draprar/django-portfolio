@@ -31,7 +31,7 @@ class TestGalleryViews:
         assert gallery_item in nature.images.all()
 
     @override_settings(SECURE_SSL_REDIRECT=False)
-    def test_home_defaults_to_grid_and_keeps_mobile_carousel_markup(self, client):
+    def test_home_defaults_responsively_and_keeps_both_view_markups(self, client):
         category = Category.objects.create(title="Nature")
         Gallery.objects.create(category=category, image="images/nature.jpg", title="mgła")
 
@@ -40,14 +40,16 @@ class TestGalleryViews:
 
         assert response.status_code == 200
         assert response.context["view_mode"] == "grid"
+        assert response.context["view_mode_is_default"] is True
         assert "Bazgrolę, enjoy." in content
         assert "Se bazgrolę, enjoy." not in content
+        assert "is-default" in content
         assert "data-gallery-carousel" in content
         assert 'class="gallery-grid"' in content
-        assert "is-grid" in content
         assert "mgła" in content
-        assert 'aria-current="page"' in content
+        assert 'aria-current="page"' not in content
         assert "siatka" in content
+        assert "karuzela" in content
         assert "view=carousel" in content
         assert content.count("data-gallery-carousel") == 1
         assert "section-title" in content
@@ -61,10 +63,12 @@ class TestGalleryViews:
         content = response.content.decode()
 
         assert response.context["view_mode"] == "grid"
+        assert response.context["view_mode_is_default"] is False
         assert 'class="gallery-grid"' in content
         assert "gallery-grid-view" in content
         assert "is-grid" in content
         assert "data-gallery-carousel" in content
+        assert content.count("gallery-carousel-view") == 1
         assert "section-title" in content
         assert "Nature" in content
         assert "view=grid" in content
@@ -74,7 +78,10 @@ class TestGalleryViews:
         response = client.get(reverse("gallery:gallery_home") + "?view=carousel")
 
         assert response.context["view_mode"] == "carousel"
+        assert response.context["view_mode_is_default"] is False
         carousel_html = response.content.decode()
+        assert "gallery-grid-view" in carousel_html
+        assert "is-carousel" in carousel_html
         assert 'class="view-switch-link is-active"' in carousel_html
         assert "karuzela" in carousel_html
 
