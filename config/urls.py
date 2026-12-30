@@ -2,16 +2,18 @@ import environ
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import include, path
+from django.urls import include, path, re_path
 from drf_spectacular.views import SpectacularAPIView, SpectacularRedocView, SpectacularSwaggerView
 
 from config.views import legacy_code_redirect, legacy_wiciedze_redirect
+from rozdroze.views import WybierzView
 
 env = environ.Env()
 
 urlpatterns = [
     path(f"{env('DJANGO_ADMIN_URL', default='admin')}/", admin.site.urls),
-    path("", include("core.urls")),  # portfolio landing page
+    re_path(r"^$", WybierzView.as_view(), name="root-hub"),
+    path("", include("core.urls")),
     path("gallery/", include(("gallery.urls", "gallery"), namespace="gallery")),  # gallery
     path("rugby/", include("rugby.urls")),  # rugby
     path("tonguetwister/", include("tonguetwister.urls")),  # tonguetwister

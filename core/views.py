@@ -16,13 +16,6 @@ from .models import Project
 logger = logging.getLogger(__name__)
 
 
-def _is_jedzien_host(request) -> bool:
-    host = request.get_host()
-    if not isinstance(host, str):
-        return False
-    return host.split(":")[0].lower() in {h.lower() for h in getattr(settings, "JEDZIEN_REDIRECT_HOSTS", ())}
-
-
 def health_check(request):
     """
     Health check endpoint for monitoring and deployment verification.
@@ -41,10 +34,7 @@ def health_check(request):
 
 class HomeView(View):
     """
-    Main portfolio page view.
-
-    On jedzien.pl / www.jedzien.pl the site root is the hub (Se wybierz).
-    Other hosts keep the portfolio homepage.
+    Portfolio page view.
 
     Security:
     - Database errors are caught and logged without exposing details to users
@@ -55,11 +45,6 @@ class HomeView(View):
     template_name = "core/index.html"
 
     def get(self, request):
-        if _is_jedzien_host(request):
-            from rozdroze.views import WybierzView
-
-            return WybierzView.as_view()(request)
-
         form = ContactForm()
         # Keep homepage available even if DB is temporarily unavailable.
         try:
