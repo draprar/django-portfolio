@@ -49,7 +49,6 @@ if SENTRY_DSN:
     )
 
 ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS", default=["127.0.0.1", "localhost"])
-JEDZIEN_REDIRECT_HOSTS = env.list("JEDZIEN_REDIRECT_HOSTS", default=["jedzien.pl", "www.jedzien.pl"])
 FIRST_PARTY_LIVE_HOSTS = frozenset(
     {
         "walery.onrender.com",

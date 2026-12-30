@@ -17,10 +17,10 @@ A full-stack Django portfolio by an engineer-turned-developer — 10 integrated 
 | **tonguetwister** | Language practice platform | DRF + SimpleJWT · email auth |
 | **docdiff**       | Document comparison engine | AI semantic scoring · MIME/signature validation · HTML reports |
 | **gallery**       | Image gallery with categories | CRUD · DRF · manual Instagram-style posts in admin |
-| **core**          | Landing page, contact form | rate limiting · honeypot · Brevo email · i18n |
+| **core**          | Portfolio (`/portfolio/`), contact form | rate limiting · honeypot · Brevo email · i18n |
 | **rugby**         | Rugby 7/XV learn + AFC Giżycko archive | Public page at `/rugby/`; editorial accounts in `data/accounts.py` + club map JSON |
 | **bies**          | Slavic Wheel of the Year | festivals, deities, R2 media |
-| **rozdroze**      | Crossroads landing (`/wybierz/`) | TemplateView, no models |
+| **rozdroze**      | Crossroads hub (`/`, alias `/wybierz/`) | TemplateView, no models |
 | **code**          | IG programming page (`/codillin/`, legacy `/code/` and `/codzillin/`) | reads `core.Project`, no models |
 | **wiciedzy**       | Martial-arts catalog (`/wiciedze/`, wiciędze) | styles, preference list, comparison, joke, personality sketch |
 | **config**        | Global settings, URLs, ASGI/WSGI | — |

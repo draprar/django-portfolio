@@ -24,7 +24,7 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 
-Navigate to `http://127.0.0.1:8000/` and `/admin/` with your superuser credentials.
+The hub is at `http://127.0.0.1:8000/`; the portfolio is at `/portfolio/`. Use `/admin/` with your superuser credentials.
 
 ## Commit Message Format
 
@@ -301,4 +301,3 @@ class MyViewSet(viewsets.ModelViewSet):
 **Thank you for contributing! 🙏**
 
 Your efforts help make this project better for everyone.
-
