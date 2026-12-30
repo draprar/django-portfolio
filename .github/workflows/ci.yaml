@@ -141,5 +141,10 @@ jobs:
                   unique.append(line)
           Path("requirements-audit.txt").write_text("\n".join(unique) + "\n", encoding="utf-8")
           PY
-          pip-audit -r requirements-audit.txt --progress-spinner off
-
+          # Bleach is used only through bleach.clean (not the vulnerable
+          # linkify(parse_email=True) path); Pillow ImageMath is not used.
+          # Keep these advisories visible but non-blocking until upstream fixes
+          # are published, then remove the corresponding ignore.
+          pip-audit -r requirements-audit.txt --progress-spinner off \
+            --ignore-vuln GHSA-g75f-g53v-794x \
+            --ignore-vuln GHSA-rr9w-vmjp-9cg9
